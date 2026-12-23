@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "shiksha-empire-v2";
+const CACHE_NAME = "shiksha-empire-v4";
 
 const APP_FILES = [
   "./",
@@ -9,7 +9,10 @@ const APP_FILES = [
   "./js/app.js",
   "./js/game.js",
   "./js/storage.js",
+  "./js/world3d.js",
   "./data/stages.js",
+  "./vendor/three.module.js",
+  "./vendor/three.core.js",
   "./assets/logo/shiksha-logo.jpg",
   "./assets/icons/icon-192.png",
   "./assets/icons/icon-512.png"

@@ -1,3 +1,4 @@
+```html
 <!doctype html>
 <html lang="en">
 <head>
@@ -5,99 +6,285 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#101827">
   <meta name="description" content="Idle Coaching Empire - SHIKSHA: build your education empire from $5.">
+
   <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png">
   <link rel="stylesheet" href="css/style.css">
+
   <title>Idle Coaching Empire - SHIKSHA</title>
 </head>
+
 <body>
+
+  <!-- LOGIN SCREEN -->
   <div id="login-screen" class="screen login-screen">
     <div class="login-card">
-      <img class="brand-logo" src="assets/logo/shiksha-logo.jpg" alt="SHIKSHA Coaching Institute logo">
+
+      <img class="brand-logo"
+           src="assets/logo/shiksha-logo.jpg"
+           alt="SHIKSHA Coaching Institute logo">
+
       <p class="eyebrow">A NEVER-ENDING EDUCATION EMPIRE SIMULATOR</p>
       <h1>Idle Coaching Empire</h1>
       <p class="muted">Your education. Your empire. Your legacy.</p>
+
       <form id="login-form">
+
         <label for="player-name">Player name</label>
-        <input id="player-name" name="player-name" maxlength="22" placeholder="Enter your player name" required autocomplete="nickname">
+        <input
+          id="player-name"
+          name="player-name"
+          maxlength="22"
+          placeholder="Enter your player name"
+          required
+          autocomplete="nickname">
+
         <label for="player-pin">4-digit local PIN</label>
-        <input id="player-pin" name="player-pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Create or enter PIN" required>
+        <input
+          id="player-pin"
+          name="player-pin"
+          inputmode="numeric"
+          pattern="[0-9]{4}"
+          maxlength="4"
+          placeholder="Create or enter PIN"
+          required>
+
         <button class="primary-btn" type="submit">Enter Game</button>
+
       </form>
-      <p class="tiny-note">Phase 1 preview: your profile is saved on this device only. Secure online accounts and global leaderboards require a backend, which is not part of this GitHub Pages-only build.</p>
+
+      <p class="tiny-note">
+        Phase 1 preview: your profile is saved on this device only.
+        Secure online accounts and global leaderboards require a backend,
+        which is not part of this GitHub Pages-only build.
+      </p>
+
       <p id="login-error" class="error" role="alert"></p>
+
     </div>
   </div>
 
+
+  <!-- MAIN GAME SCREEN -->
   <main id="game-screen" class="game-shell hidden">
+
+    <!-- TOP HEADER -->
     <header class="topbar">
-      <div class="brand-lockup"><img src="assets/logo/shiksha-logo.jpg" alt=""><div><strong>SHIKSHA</strong><small>COACHING EMPIRE</small></div></div>
-      <div class="top-stats">
-        <div><small>AVAILABLE CASH</small><strong id="cash-value">$5</strong></div>
-        <div><small>XP LEVEL</small><strong id="level-value">1 · 0 XP</strong></div>
+
+      <div class="brand-lockup">
+        <img src="assets/logo/shiksha-logo.jpg" alt="">
+        <div>
+          <strong>SHIKSHA</strong>
+          <small>COACHING EMPIRE</small>
+        </div>
       </div>
+
+      <div class="top-stats">
+        <div>
+          <small>AVAILABLE CASH</small>
+          <strong id="cash-value">$5</strong>
+        </div>
+
+        <div>
+          <small>XP LEVEL</small>
+          <strong id="level-value">1 · 0 XP</strong>
+        </div>
+      </div>
+
       <button id="logout-btn" class="ghost-btn">Log out</button>
+
     </header>
 
+
+    <!-- WELCOME SECTION -->
     <section class="welcome-row">
-      <div><p class="eyebrow">CHAPTER 01 · A NEW BEGINNING</p><h2>Welcome, <span id="welcome-name">Founder</span>.</h2><p class="muted">Your story starts in Jhansi, Uttar Pradesh.</p></div>
-      <div class="location-pill">📍 JHANSI, U.P.</div>
+
+      <div>
+        <p class="eyebrow">CHAPTER 01 · A NEW BEGINNING</p>
+
+        <h2>
+          Welcome, <span id="welcome-name">Founder</span>.
+        </h2>
+
+        <p class="muted">
+          Your story starts in Jhansi, Uttar Pradesh.
+        </p>
+      </div>
+
+      <div class="location-pill">
+        📍 JHANSI, U.P.
+      </div>
+
     </section>
 
+
+    <!-- MAIN CAMPUS AND STORY -->
     <section class="main-grid">
+
+      <!-- 3D COACHING CAMPUS -->
       <article class="panel city-panel">
-        <div class="panel-heading"><div><p class="eyebrow">YOUR FIRST PROPERTY</p><h3>The First Coaching Center</h3></div><span class="status-tag">NOT BUILT</span></div>
-        <div class="iso-scene" aria-label="Isometric empty plot with a small coaching building concept">
-          <div class="skyline"><i></i><i></i><i></i><i></i></div>
-          <div class="ground"></div>
-          <div class="plot-shadow"></div>
-          <div class="plot"><div class="plot-top"><span>YOUR PLOT</span></div><div class="plot-side"></div></div>
-          <div class="tree tree-one">🌳</div><div class="tree tree-two">🌲</div>
-          <div class="signboard">SHIKSHA<br><small>COMING SOON</small></div>
+
+        <div class="panel-heading">
+
+          <div>
+            <p class="eyebrow">YOUR FIRST PROPERTY</p>
+            <h3>The First Coaching Center</h3>
+          </div>
+
+          <span class="status-tag">NOT BUILT</span>
+
         </div>
-        <div class="property-footer"><span>Jhansi · Starter plot</span><span>Upgrade locked</span></div>
+
+        <div
+          id="world3d"
+          class="world3d"
+          aria-label="SHIKSHA Coaching Center 3D campus">
+
+          <div class="world3d-loading">
+            Loading 3D Campus...
+          </div>
+
+        </div>
+
+        <div class="property-footer">
+          <span>Jhansi · Starter plot</span>
+          <span>Upgrade locked</span>
+        </div>
+
       </article>
 
+
+      <!-- STORY PANEL -->
       <aside class="panel story-panel">
-        <p class="eyebrow">YOUR STORY</p><h3>From $5 to an Empire</h3>
-        <p>At just 20, you had everything. Then your world changed overnight. Your family fortune is gone, and only <strong>$5</strong> remains.</p>
-        <p>Build your first classroom, teach your first students, hire a team and grow SHIKSHA into an education empire.</p>
-        <div class="story-quote">“Every empire begins with one small step.”</div>
+
+        <p class="eyebrow">YOUR STORY</p>
+
+        <h3>From $5 to an Empire</h3>
+
+        <p>
+          At just 20, you had everything. Then your world changed overnight.
+          Your family fortune is gone, and only <strong>$5</strong> remains.
+        </p>
+
+        <p>
+          Build your first classroom, teach your first students,
+          hire a team and grow SHIKSHA into an education empire.
+        </p>
+
+        <div class="story-quote">
+          “Every empire begins with one small step.”
+        </div>
+
       </aside>
+
     </section>
 
+
+    <!-- MISSIONS AND PROFILE -->
     <section class="lower-grid">
+
+      <!-- MISSION PANEL -->
       <article class="panel mission-panel">
-        <div class="panel-heading"><div><p class="eyebrow">CURRENT OBJECTIVES</p><h3>Founder’s First Missions</h3></div><span class="count-tag">0 / 3</span></div>
+
+        <div class="panel-heading">
+
+          <div>
+            <p class="eyebrow">CURRENT OBJECTIVES</p>
+            <h3>Founder’s First Missions</h3>
+          </div>
+
+          <span class="count-tag">0 / 3</span>
+
+        </div>
+
         <div id="mission-list" class="mission-list"></div>
-        <p class="tiny-note">Missions are data-driven. New chapters and objectives can be added without rewriting the game engine.</p>
+
+        <p class="tiny-note">
+          Missions are data-driven. New chapters and objectives
+          can be added without rewriting the game engine.
+        </p>
+
       </article>
+
+
+      <!-- PROFILE PANEL -->
       <article class="panel profile-panel">
-        <p class="eyebrow">FOUNDER PROFILE</p><h3 id="profile-name">Player</h3>
-        <div class="profile-stat"><span>Age</span><strong>20 years</strong></div>
-        <div class="profile-stat"><span>Students</span><strong id="student-count">0</strong></div>
-        <div class="profile-stat"><span>Coaching centers</span><strong id="center-count">0</strong></div>
-        <div class="profile-stat"><span>Reputation</span><strong id="reputation-value">0</strong></div>
-        <div class="profile-stat"><span>Home city</span><strong>Jhansi</strong></div>
+
+        <p class="eyebrow">FOUNDER PROFILE</p>
+
+        <h3 id="profile-name">Player</h3>
+
+        <div class="profile-stat">
+          <span>Age</span>
+          <strong>20 years</strong>
+        </div>
+
+        <div class="profile-stat">
+          <span>Students</span>
+          <strong id="student-count">0</strong>
+        </div>
+
+        <div class="profile-stat">
+          <span>Coaching centers</span>
+          <strong id="center-count">0</strong>
+        </div>
+
+        <div class="profile-stat">
+          <span>Reputation</span>
+          <strong id="reputation-value">0</strong>
+        </div>
+
+        <div class="profile-stat">
+          <span>Home city</span>
+          <strong>Jhansi</strong>
+        </div>
+
       </article>
+
     </section>
-    <footer>Idle Coaching Empire – SHIKSHA <span>Phase 1 · Game Foundation</span></footer>
+
+
+    <!-- FOOTER -->
+    <footer>
+      Idle Coaching Empire – SHIKSHA
+      <span>Phase 1 · Game Foundation</span>
+    </footer>
+
   </main>
+
+
+  <!-- GAME APPLICATION -->
   <script type="module" src="js/app.js"></script>
 
-<script>
-  if ("serviceWorker" in navigator) {
-    window.addEventListener("load", () => {
-      navigator.serviceWorker
-        .register("./sw.js")
-        .then((registration) => {
-          console.log("SHIKSHA Service Worker registered:", registration.scope);
-        })
-        .catch((error) => {
-          console.error("Service Worker registration failed:", error);
-        });
-    });
-  }
-</script>
+
+  <!-- SERVICE WORKER -->
+  <script>
+    if ("serviceWorker" in navigator) {
+
+      window.addEventListener("load", () => {
+
+        navigator.serviceWorker
+          .register("./sw.js")
+
+          .then((registration) => {
+            console.log(
+              "SHIKSHA Service Worker registered:",
+              registration.scope
+            );
+          })
+
+          .catch((error) => {
+            console.error(
+              "Service Worker registration failed:",
+              error
+            );
+          });
+
+      });
+
+    }
+  </script>
+
 </body>
 </html>
+```
